@@ -74,3 +74,7 @@ Hal tersebut dapat menyebabkan service DNS **tidak dapat berjalan**.
 
 Sebaiknya domain yang sudah tidak valid dihilangkan dari list sehingga lebih
 efektif dan efisien.
+
+## Berkontribusi
+Lihat [CONTRIBUTING.md](CONTRIBUTING.md) untuk informasi lebih detail mengenai
+cara berkontribusi pada repositori ini.
