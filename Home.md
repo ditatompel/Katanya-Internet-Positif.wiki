@@ -1,7 +1,11 @@
-## Pendahuluan
+`Katanya Internet Positif` adalah script sederhana untuk mengambil data blacklist dari trustpositif.kominfo.go.id, melakukan filterisasi kembali untuk duplikasi domain atau alamat wildcatd IP yang tidak valid, dan melakukan convert untuk konfigurasi BIND DNS zone blacklist.
+
+## Latar Belakang
     Anda sangat diundang untuk berpartisipasi dalam pengembangan terhadap basis
     data TRUST+™ Positif yang saat ini telah ada.
     - trustpositif.kominfo.go.id
+
+Dari *undangan* tersebut, maka berikut inilah yang berhasil Saya tafsirkan:
 
 Trust+ membagi data domain menjadi beberapa kategori :
 * database
@@ -34,9 +38,11 @@ Dan terakhir `database/whitelist` yang saat ini isinya (kosong ?)
 Dari data blacklist `kajian` sendiri pun masih terdapat beberapa domain yang
 double, misalnya domain sextubebdsm.com terdapat pada file
 `database/blacklist/kajian/domains` line 1225 dan line 1229
-##### Linux | GNU
+
+Untuk melakukan pengecekan duplikasi domain, dapat dilakukan dengan berbagai cara, seperi melalui CLI : 
+#### Linux | GNU
 `sort <FILE> | uniq -cd | sort -nr`
-##### OSX | BSD
+#### OSX | BSD
 `sort <FILE> | uniq -c | grep -v '^ *1 ' | sort -nr`
 
 ### Domain tidak valid
@@ -45,14 +51,14 @@ domain sudah habis, http service tidak dapat diakses, atau format domain yang
 tidak valid.
 
 Misalnya :
-##### Tidak memiliki TLD
-domain `shesafreak.` atau `ladyboynancy.` tidak memiliki TLD.
-##### 2 buah domain pada 1 line
-`db_porn/domains` line 900.
-##### Wildcard alamat IP
+#### [Tidak memiliki TLD](https://internetbaik.wds.co.id/images/invalid_tld.gif)
+domain `shesafreak.` atau `ladyboynancy.` pada `db_porn/domains.txt` tidak memiliki TLD.
+#### [2 buah domain pada 1 line](https://internetbaik.wds.co.id/images/invalid_2_dom_1_line.gif)
+`db_porn/domains.txt` line 900.
+#### [Wildcard alamat IP](invalid_ip_wildcard.gif)
 Pemblokiran alamat IP mengunakan asterisk seperti `*.200.10.104.174` menjadikan alamat IP tidak valid.
-
-Jika asal melakukan convert menggunakan cli. Misalnya :
+Selain itu, pemblokiran berbasis alamat IP menurut author tidaklah bijak.
+Jika asal melakukan convert menggunakan CLI. Misalnya :
 
 `$ awk '{print $1" IN CNAME blokir.domain.com."}' domains >> /var/named/trust-positif.db`
 
@@ -62,11 +68,9 @@ Akan menjadi :
     shesafreak. IN CNAME blokir.domain.com.
     ladyboynancy. IN CNAME blokir.domain.com.
     krucil.net adultjoy.net IN CNAME blokir.domain.com.
+    *.200.10.104.174 IN CNAME blokir.domain.com.
     [record zone lainnya]
 Hal tersebut dapat menyebabkan service DNS **tidak dapat berjalan**.
 
 Sebaiknya domain yang sudah tidak valid dihilangkan dari list sehingga lebih
 efektif dan efisien.
-
-### Kurang Bijak
-Pemblokiran berbasis alamat IP menurut author tidaklah bijak.
