@@ -1,4 +1,4 @@
-`Katanya Internet Positif` adalah script sederhana untuk mengambil data blacklist dari trustpositif.kominfo.go.id, melakukan filterisasi kembali untuk duplikasi domain atau alamat wildcatd IP yang tidak valid, dan melakukan convert untuk konfigurasi BIND DNS zone blacklist.
+`Katanya Internet Positif` adalah script sederhana untuk mengambil data blacklist dari trustpositif.kominfo.go.id, melakukan filterisasi kembali untuk duplikasi domain atau alamat wildcard IP yang tidak valid, dan melakukan convert untuk konfigurasi BIND DNS zone blacklist.
 
 ## Latar Belakang
     Anda sangat diundang untuk berpartisipasi dalam pengembangan terhadap basis
